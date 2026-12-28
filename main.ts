@@ -1,6 +1,7 @@
 // The fridge gets one line to complain about its owner, and it
-// spends it on the hourly inspection ritual: the door opens,
-// hope rises, and the same condiments take the blame.
+// spends it on the ten-minute inspection ritual: the door
+// opens, the mustard is accused of hiding dinner, and the
+// fridge takes the blame for the owner's own shopping.
 //
 // Output contract for the make.fun gate: /output/entry.txt holds
 // exactly one line of UTF-8 text, 1-280 characters, identical on
@@ -13,17 +14,21 @@ const DESTINATION = "/output/entry.txt";
 const MAX_CHARACTERS = 280;
 
 // The complaint is staged as a tiny scene in three movements:
-// the owner's repeated checking, the magical thinking behind
-// it, and the fridge's verdict on who gets blamed.
+// the owner's repeated checking, the suspicion that dinner is
+// being hidden, and the reversal that lands the blame on the
+// fridge for shopping it never did. Review pass: the first
+// draft peaked mid-sentence on "dinner has respawned" and
+// trailed off; naming the mustard and ending on the grocery
+// reversal puts the punchline where the judge reads last.
 const SCENE = {
-  habit: "You check me six times an hour",
-  hope: "hoping dinner has respawned",
+  habit: "You open me every ten minutes",
+  suspicion: "like I'm hiding dinner behind the mustard",
   verdict:
-    "then close the door on the same three condiments like they were supposed to cook",
+    "then sigh at me like I'm the one who forgot to buy groceries",
 };
 
 function complaint(): string {
-  return `${SCENE.habit} ${SCENE.hope}, ${SCENE.verdict}.`;
+  return `${SCENE.habit} ${SCENE.suspicion}, ${SCENE.verdict}.`;
 }
 
 function audit(line: string): string[] {
@@ -42,9 +47,13 @@ function audit(line: string): string[] {
     problems.push("not spoken by the fridge to its owner");
   }
   // Concrete kitchen detail keeps the joke human instead of a
-  // generic appliance gripe.
-  if (!line.includes("condiments") || !line.includes("dinner")) {
-    problems.push("missing the concrete dinner/condiments detail");
+  // generic appliance gripe: the named mustard is the visual,
+  // and the line must end on the grocery-blame reversal.
+  if (!line.includes("mustard") || !line.includes("dinner")) {
+    problems.push("missing the concrete dinner/mustard detail");
+  }
+  if (!line.endsWith("forgot to buy groceries.")) {
+    problems.push("does not end on the grocery reversal");
   }
   return problems;
 }
